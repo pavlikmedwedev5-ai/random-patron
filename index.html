@@ -1,327 +1,675 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-skin="sakura" data-mode="light" data-text="large" data-motion="on">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7d8e9" />
-  <meta name="description" content="Random Patron — уютный набор рандомайзеров: колесо фортуны, числа, кубики, выбор из списка и мини-игры." />
-  <title>Random Patron — твоя маленькая случайность ♡</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffeef7">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Random Patron — уютный набор рандомайзеров в духе литературного клуба: колесо фортуны, числа, кубики, выбор из списка, монетка, карты настроения, рулетка и мини-игры.">
+  <meta property="og:title" content="Random Patron — твоя маленькая случайность">
+  <meta property="og:description" content="Колесо фортуны, кубики, числа, монетка, карты настроения и мини-игры.">
+  <title>Random Patron — твоя маленькая случайность</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e8639f'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='17' r='9'/%3E%3Ccircle cx='46' cy='27' r='9'/%3E%3Ccircle cx='41' cy='44' r='9'/%3E%3Ccircle cx='23' cy='44' r='9'/%3E%3Ccircle cx='18' cy='27' r='9'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f7cf86'/%3E%3C/svg%3E">
+
+  <!-- ранняя установка темы: чтобы не было вспышки -->
+  <script>
+    (function () {
+      var d = document.documentElement, s = {};
+      try { s = JSON.parse(localStorage.getItem('randomPatronSettings')) || {}; } catch (e) {}
+      var legacy = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var mode = s.mode || (legacy('randomPatronTheme') === 'dark' ? 'dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.dataset.mode = mode;
+      d.dataset.skin = s.skin || legacy('randomPatronSkin') || 'sakura';
+      d.dataset.text = s.text || (legacy('randomPatronFont') === 'larger' ? 'larger' : 'large');
+      d.dataset.motion = (s.motion === undefined ? !reduce : s.motion) ? 'on' : 'off';
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@500;600;700&family=Lora:ital,wght@0,500;1,500&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/tools.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#home" data-route="home" aria-label="Random Patron — главная">
-        <span class="brand-mark">✿</span><span class="brand-name">random<span>patron</span></span><span class="brand-heart">♡</span>
-      </a>
-      <div class="sidebar-note">
-        <span class="note-pin">✦</span>
-        <p>«Даже маленькая случайность может стать началом большой истории»</p>
-        <span class="note-sign">— клуб литературы ♡</span>
-      </div>
-      <div class="nav-caption">МЕНЮ КЛУБА</div>
-      <nav class="main-nav" aria-label="Основная навигация">
-        <button class="nav-item active" data-route="home"><span class="nav-icon">⌂</span><span>Главная</span></button>
-        <div class="nav-group-label">РАНДОМАЙЗЕРЫ</div>
-        <button class="nav-item" data-route="wheel"><span class="nav-icon">◉</span><span>Колесо фортуны</span><span class="nav-arrow">›</span></button>
-        <button class="nav-item" data-route="numbers"><span class="nav-icon">#</span><span>Случайные числа</span></button>
-        <button class="nav-item" data-route="dice"><span class="nav-icon">⚄</span><span>Кубики</span></button>
-        <button class="nav-item" data-route="picker"><span class="nav-icon">⇄</span><span>Выбор из списка</span></button>
-        <button class="nav-item" data-route="coin"><span class="nav-icon">◒</span><span>Монетка</span></button>
-        <button class="nav-item" data-route="cards"><span class="nav-icon">▤</span><span>Карты настроения</span></button>
-        <div class="nav-group-label">ДЛЯ ОТДЫХА</div>
-        <button class="nav-item" data-route="games"><span class="nav-icon">♧</span><span>Мини-игры</span><span class="tiny-new">NEW</span></button>
-        <div class="nav-group-label">МИР КЛУБА</div>
-        <button class="nav-item" data-route="gallery"><span class="nav-icon">▧</span><span>Галерея</span></button>
-        <button class="nav-item" data-route="themes"><span class="nav-icon">✿</span><span>Темы оформления</span></button>
-        <button class="nav-item" data-route="achievements"><span class="nav-icon">★</span><span>Достижения</span></button>
-        <button class="nav-item" data-route="history"><span class="nav-icon">◷</span><span>История</span></button>
-        <button class="nav-item" data-route="about"><span class="nav-icon">♡</span><span>О проекте</span></button>
-      </nav>
-      <div class="sidebar-player panel">
-        <div class="player-top">
-          <span class="player-disc">♫</span>
-          <span class="player-track"><b>Весенний этюд</b><small>мелодия Random Patron</small></span>
-          <button class="player-toggle" id="musicToggle" aria-label="Включить фоновую мелодию" aria-pressed="false">▶</button>
-        </div>
-        <div class="player-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <small class="player-status" id="musicStatus">Мелодия выключена</small>
-      </div>
-      <div class="sidebar-bottom">
-        <div class="mini-character"><span class="mini-star">✧</span><span class="mini-face">૮ ˶ᵔ ᵕ ᵔ˶ ა</span><p>Удача любит смелых!</p></div>
-        <div class="sidebar-footer"><span>сделано с любовью</span><b>♥</b></div>
-      </div>
-    </aside>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="luckGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient>
+    <linearGradient id="achGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7cf86"/><stop offset="1" stop-color="#e0953f"/></linearGradient>
+    <radialGradient id="hubGrad" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff8e0"/><stop offset="1" stop-color="#eeb867"/></radialGradient>
+    <radialGradient id="hubGrad2" cx=".35" cy=".3" r=".9"><stop offset="0" style="stop-color:color-mix(in srgb,var(--accent) 40%,#fff)"/><stop offset="1" style="stop-color:var(--accent-strong)"/></radialGradient>
+    <radialGradient id="coinGrad" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff6c8"/><stop offset=".7" stop-color="#e8ae54"/><stop offset="1" stop-color="#cf9239"/></radialGradient>
+    <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--accent) 70%,#fff)"/><stop offset="1" style="stop-color:var(--accent-strong)"/></linearGradient>
+    <radialGradient id="shine" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></radialGradient>
+  </defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11"/><path d="M5.5 9.8V20h4.5v-5.5h4V20h4.5V9.8"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.6 5.6l4.8 4.8M13.6 13.6l4.8 4.8M18.4 5.6l-4.8 4.8M10.4 13.6l-4.8 4.8"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.25"/><circle cx="15.5" cy="8.5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="8.5" cy="15.5" r="1.25"/><circle cx="15.5" cy="15.5" r="1.25"/></g></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6"/><path d="M12 9.6v4.8M9.8 12h4.4"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="10.5" height="14" rx="2.5" transform="rotate(-9 8.75 12.5)"/><rect x="10" y="4.5" width="10.5" height="14" rx="2.5" transform="rotate(8 15.25 11.5)"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><g fill="currentColor" stroke="none"><circle cx="15.5" cy="11.4" r="1.1"/><circle cx="18" cy="13.8" r="1.1"/></g></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.2"/><circle cx="9" cy="10" r="1.8"/><path d="m3.5 17 5-4.5 4 3.5 3-2.5 5 4"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.6-2-.5-1.3.2-2.5 1.6-2.5H17a3.5 3.5 0 0 0 3.5-3.5C20.5 6.7 16.8 3.5 12 3.5Z"/><g fill="currentColor" stroke="none"><circle cx="7.8" cy="11.2" r="1.2"/><circle cx="10.5" cy="7.6" r="1.2"/><circle cx="15" cy="8" r="1.2"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4.5v1.2A3.3 3.3 0 0 0 8 10.5M16 6h3.5v1.2a3.3 3.3 0 0 1-3.5 3.3M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.4A4.6 4.6 0 0 1 12 7.1a4.6 4.6 0 0 1 8.5 2.3c0 5.9-8.5 11.1-8.5 11.1Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M5 17a7 7 0 0 1 14 0M12 5v2.5M4.6 9.6l1.7 1.5M19.4 9.6l-1.7 1.5M2.5 17h19M6 20.5h12"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.2h-4.2"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.7v.1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20.5 8.2 9.2l6.6 6.6Z"/><path d="M12 4.5l.8 2M16 7.5l2-1.2M18 12l2.2.3M9.5 5.2h.01M20 17.5h.01M14.5 2.8h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M17.5 14.5a4.8 4.8 0 0 1 3.5 5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="m4 8 4 4 4-6 4 6 4-4-1.5 10h-13Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5h5.5L10.5 21 18 10.5h-5.5Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 9.3a4.6 4.6 0 0 1 .5 9.2Z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2Z"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7 14h10"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3.4"/><path d="M10.4 9.2h3.2"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4.5h11a2 2 0 0 1 2 2V17a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 17V5"/><path d="M5.5 5A1.5 1.5 0 0 0 4 6.5V7h3M9 9h7M9 12.5h7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.7 5 3.3 7.6 8.3 8.3-5 .7-7.6 3.3-8.3 8.3-.7-5-3.3-7.6-8.3-8.3C8.7 10.6 11.3 8 12 3Z"/></symbol>
+  <symbol id="i-spark-f" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.2 3.8 8.3 9 9-5.2.7-8.3 3.8-9 9-.7-5.2-3.8-8.3-9-9 5.2-.7 8.3-3.8 9-9Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-heart-f" viewBox="0 0 24 24"><path d="M12 21S3 15.5 3 9.2A5 5 0 0 1 12 6.6 5 5 0 0 1 21 9.2C21 15.5 12 21 12 21Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-star-f" viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.4l6.3-.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-flower-f" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="6.4" r="3.6"/><circle cx="17.4" cy="10.3" r="3.6"/><circle cx="15.3" cy="16.7" r="3.6"/><circle cx="8.7" cy="16.7" r="3.6"/><circle cx="6.6" cy="10.3" r="3.6"/></g><circle cx="12" cy="12" r="2.4" fill="#fff" fill-opacity=".9" stroke="none"/></symbol>
+</svg>
 
-    <main class="main-content">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
-        <div class="breadcrumbs"><span>Литературный клуб</span><b>/</b><strong id="currentCrumb">Главная</strong></div>
-        <div class="topbar-actions">
-          <div class="status-pill"><span class="status-dot"></span> клуб открыт</div>
-          <button class="icon-button" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">☾</button>
-          <button class="icon-button" id="settingsOpen" title="Настройки" aria-label="Открыть настройки">⚙</button>
-          <div class="avatar">♡</div>
-        </div>
-      </header>
 
-      <section class="page active" id="page-home" data-page="home">
-        <div class="hero-card" data-scene-mode="day">
-          <img class="hero-image" src="assets/classroom.webp" data-scene-image alt="Пустой класс литературного клуба после уроков" fetchpriority="high" />
-          <div class="hero-shade"></div>
-          <img class="hero-characters" src="assets/club-header.webp" alt="Сайори, Юри, Моника и Нацуки вместе — иллюстрация для шапки Random Patron" loading="eager" />
-          <div class="hero-copy">
-            <div class="eyebrow"><span>✦</span> ТВОЯ КОМНАТА СЛУЧАЙНОСТЕЙ <span>✦</span></div>
-            <h1>Random<br><em>Patron</em><span class="hero-heart">♡</span></h1>
-            <p>Иногда лучший план — довериться случаю.<br>Выбирай, крути, бросай и находи вдохновение!</p>
-            <button class="primary-button hero-button" data-route="wheel">Попробовать удачу <span>→</span></button>
-          </div>
-          <div class="hero-sticker sticker-top">just for fun ♡</div>
-          <div class="hero-sticker sticker-bottom">✿ make a wish ✿</div>
-          <div class="hero-scene-picker" aria-label="Выбрать время суток">
-            <button class="active" type="button" data-scene="day" aria-label="День">☀ День</button>
-            <button type="button" data-scene="sunset" aria-label="Закат">☼ Закат</button>
-            <button type="button" data-scene="night" aria-label="Ночь">☾ Ночь</button>
-          </div>
-        </div>
-
-        <div class="welcome-row">
-          <div><span class="section-kicker">ДОБРО ПОЖАЛОВАТЬ В КЛУБ</span><h2>Что будем рандомить сегодня? <span>✧</span></h2></div>
-          <div class="today-date" id="todayDate">Хорошего дня! ♡</div>
-        </div>
-
-        <div class="tool-grid home-tools">
-          <article class="tool-card wheel-card" data-open="wheel">
-            <div class="card-head"><span class="tool-icon pink">◉</span><span class="card-tag">ПОПУЛЯРНОЕ</span></div>
-            <div class="mini-wheel"><div class="mini-wheel-center">✦</div><div class="mini-wheel-pointer"></div></div>
-            <h3>Колесо фортуны</h3><p>Пусть колесо решит за тебя. Добавь свои варианты!</p>
-            <button class="text-link" data-route="wheel">Открыть колесо <span>↗</span></button>
-          </article>
-          <article class="tool-card number-card" data-open="numbers">
-            <div class="card-head"><span class="tool-icon lilac">#</span><span class="card-tag">БЫСТРО</span></div>
-            <div class="number-art"><span class="number-spark">✧</span><b>42</b><span class="number-spark">✦</span></div>
-            <h3>Случайные числа</h3><p>Одно число или целая серия — задавай диапазон.</p>
-            <button class="text-link" data-route="numbers">Сгенерировать <span>↗</span></button>
-          </article>
-          <article class="tool-card dice-card" data-open="dice">
-            <div class="card-head"><span class="tool-icon peach">⚄</span><span class="card-tag">НА УДАЧУ</span></div>
-            <div class="dice-art"><div class="die-face"><i></i><i></i><i></i><i></i><i></i></div><span class="floating-spark">✦</span></div>
-            <h3>Кубики</h3><p>От классического d6 до легендарного d20.</p>
-            <button class="text-link" data-route="dice">Бросить кубик <span>↗</span></button>
-          </article>
-          <article class="tool-card picker-card" data-open="picker">
-            <div class="card-head"><span class="tool-icon mint">⇄</span><span class="card-tag">ТВОЙ ВЫБОР</span></div>
-            <div class="picker-art"><span>чай</span><span>кофе</span><span class="picked">какао</span></div>
-            <h3>Выбор из списка</h3><p>Не можешь определиться? Доверь решение Random Patron.</p>
-            <button class="text-link" data-route="picker">Выбрать за меня <span>↗</span></button>
-          </article>
-          <article class="tool-card coin-card" data-open="coin">
-            <div class="card-head"><span class="tool-icon gold">◒</span><span class="card-tag">50 / 50</span></div>
-            <div class="coin-art"><div class="coin-face">★</div><span class="coin-spark">✧</span></div>
-            <h3>Орёл или решка</h3><p>Самый честный способ решить спор из двух вариантов.</p>
-            <button class="text-link" data-route="coin">Подбросить <span>↗</span></button>
-          </article>
-          <article class="tool-card cards-card" data-open="cards">
-            <div class="card-head"><span class="tool-icon violet">▤</span><span class="card-tag">ВДОХНОВЕНИЕ</span></div>
-            <div class="tarot-art"><div class="tarot-card back">✿</div><div class="tarot-card front">☾</div><div class="tarot-spark">✧</div></div>
-            <h3>Карты настроения</h3><p>Вытяни карту и получи маленькое послание на день.</p>
-            <button class="text-link" data-route="cards">Вытянуть карту <span>↗</span></button>
-          </article>
-        </div>
-
-        <div class="home-bottom-grid">
-          <div class="quote-panel panel">
-            <div class="quote-mark">“</div><div><span class="section-kicker">МЫСЛЬ ДНЯ</span><p id="dailyQuote">«Случайность — это просто возможность, которую мы ещё не заметили».</p><small>— Random Patron ♡</small></div>
-            <button class="round-arrow" id="newQuote" aria-label="Новая цитата">↻</button>
-          </div>
-          <div class="stats-panel panel"><div class="stats-icon">✧</div><div><span class="section-kicker">ТВОЯ МАЛЕНЬКАЯ СТАТИСТИКА</span><strong id="homeSpinCount">0</strong><small>решений принято с Random Patron</small></div><span class="stats-flower">✿</span></div>
-        </div>
-        <div class="club-showcase panel">
-          <div class="showcase-heading">
-            <div><span class="section-kicker">ЗНАКОМЬСЯ С КЛУБОМ</span><h2>Маленькая галерея больших улыбок <span>♡</span></h2></div>
-            <button class="soft-button" data-route="gallery">Открыть галерею ↗</button>
-          </div>
-          <div class="showcase-people">
-            <div class="showcase-person"><img src="assets/sayori.webp" alt="Сайори из Doki Doki Literature Club" loading="lazy"><span>Сайори</span><small>энергия и улыбки</small></div>
-            <div class="showcase-person"><img src="assets/yuri.webp" alt="Юри из Doki Doki Literature Club" loading="lazy"><span>Юри</span><small>книги и вдохновение</small></div>
-            <div class="showcase-person"><img src="assets/monika.webp" alt="Моника из Doki Doki Literature Club" loading="lazy"><span>Моника</span><small>лидерство и музыка</small></div>
-            <div class="showcase-person"><img src="assets/natsuki.webp" alt="Нацуки из Doki Doki Literature Club" loading="lazy"><span>Нацуки</span><small>манга и выпечка</small></div>
-          </div>
-          <div class="showcase-note"><span>♫</span><div><b>Музыка для спокойного настроения</b><small>Включи оригинальную браузерную мелодию в плеере слева. Она создаётся синтезатором и не загружает сторонние треки.</small></div><button class="soft-button" id="musicToggleHome">▶ Слушать</button></div>
-        </div>
-        <div class="section-footer"><span>✿</span> У каждого дня есть место для маленького чуда <span>✿</span></div>
-      </section>
-
-      <section class="page" id="page-wheel" data-page="wheel">
-        <div class="page-heading"><div><span class="section-kicker">ПУСТЬ СУДЬБА РЕШИТ</span><h1>Колесо фортуны <span>✧</span></h1><p>Добавь варианты и крути колесо. Кто знает, что выпадет?</p></div><div class="heading-stamp">LUCK<br>♡ CLUB</div></div>
-        <div class="wheel-layout">
-          <div class="panel wheel-stage-panel">
-            <div class="wheel-scene"><div class="wheel-pointer">♥</div><div class="fortune-wheel" id="fortuneWheel"><div class="wheel-labels" id="wheelLabels"></div><div class="wheel-hub">✿</div></div></div>
-            <div class="wheel-result" id="wheelResult"><span class="result-kicker">ТВОЙ РЕЗУЛЬТАТ</span><strong>Колесо ждёт твоего решения…</strong><small>Нажми на кнопку, чтобы запустить вращение</small></div>
-            <button class="primary-button spin-button" id="spinWheel"><span>✦</span> Крутить колесо <span>✦</span></button>
-          </div>
-          <div class="panel editor-panel">
-            <div class="panel-title"><div><span class="section-kicker">НАСТРОЙ СВОЙ РАНДОМ</span><h2>Варианты ответа</h2></div><span class="count-badge" id="wheelCount">8 шт.</span></div>
-            <label class="field-label" for="wheelOptions">Каждый вариант — с новой строки</label>
-            <textarea id="wheelOptions" rows="9" spellcheck="false">Пойти гулять
-Посмотреть фильм
-Заказать пиццу
-Поиграть
-Почитать книгу
-Выпить чай
-Позвонить другу
-Сделать сюрприз</textarea>
-            <div class="quick-actions"><button class="soft-button" id="wheelShuffle">⤨ Перемешать</button><button class="soft-button" id="wheelClear">Очистить</button></div>
-            <div class="divider-dotted"></div>
-            <div class="field-row"><label class="check-line"><input type="checkbox" id="removeWinner"> Убирать выбранный вариант после каждого спина</label></div>
-            <div class="helper-note">♡ Можно добавить от 2 до 24 вариантов. Пустые строки не учитываются.</div>
-          </div>
-        </div>
-        <div class="tip-strip"><span>✦</span><p><b>Совет клуба:</b> добавляй смешные и неожиданные варианты — так играть намного интереснее!</p></div>
-      </section>
-
-      <section class="page" id="page-numbers" data-page="numbers">
-        <div class="page-heading"><div><span class="section-kicker">ЧИСЛА НЕ ВРУТ (ПОЧТИ)</span><h1>Генератор чисел <span>＃</span></h1><p>Выбери диапазон и получи случайное число или целую последовательность.</p></div><div class="heading-stamp">RANDOM<br>NUMBER</div></div>
-        <div class="numbers-layout">
-          <div class="panel number-config">
-            <div class="panel-title"><div><span class="section-kicker">ТВОИ ПАРАМЕТРЫ</span><h2>Настрой диапазон</h2></div><span class="config-icon">＃</span></div>
-            <div class="range-inputs"><div class="field-group"><label for="numberMin">От</label><input id="numberMin" type="number" value="1" /></div><div class="range-dash">—</div><div class="field-group"><label for="numberMax">До</label><input id="numberMax" type="number" value="100" /></div></div>
-            <div class="field-group full"><label for="numberAmount">Количество чисел</label><div class="stepper"><button data-step="-1" data-target="numberAmount" aria-label="Уменьшить">−</button><input id="numberAmount" type="number" min="1" max="100" value="1" /><button data-step="1" data-target="numberAmount" aria-label="Увеличить">+</button></div></div>
-            <label class="check-line check-card"><input type="checkbox" id="numberUnique" /> <span><b>Без повторений</b><small>Каждое число в серии будет уникальным</small></span></label>
-            <label class="check-line check-card"><input type="checkbox" id="numberSort" /> <span><b>Сортировать по возрастанию</b><small>Удобно для списков и розыгрышей</small></span></label>
-            <button class="primary-button full-button" id="generateNumbers">Сгенерировать <span>✦</span></button>
-          </div>
-          <div class="panel number-display-panel">
-            <span class="section-kicker">ТВОЙ СЛУЧАЙНЫЙ РЕЗУЛЬТАТ</span>
-            <div class="number-display" id="numberDisplay"><span>?</span></div>
-            <p class="number-caption" id="numberCaption">Здесь появится число, которое выберет случай.</p>
-            <div class="number-history" id="numberHistory"></div>
-            <button class="soft-button copy-button" id="copyNumbers" disabled>▣ Скопировать результат</button>
-            <div class="number-decoration">✧ <span>♡</span> ✦</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="page-dice" data-page="dice">
-        <div class="page-heading"><div><span class="section-kicker">ПРОВЕРЬ СВОЮ УДАЧУ</span><h1>Кубики <span>⚄</span></h1><p>Выбери тип кубика, количество бросков — и вперёд!</p></div><div class="heading-stamp">ROLL<br>THE DICE</div></div>
-        <div class="dice-layout">
-          <div class="panel dice-board">
-            <div class="dice-board-top"><span class="section-kicker">БРОСОК КУБИКА</span><span class="live-label"><i></i> READY</span></div>
-            <div class="dice-results" id="diceResults"><div class="big-die">⚄</div></div>
-            <div class="dice-total" id="diceTotal">Готов к броску?</div>
-            <button class="primary-button dice-roll-button" id="rollDice">Бросить кубики <span>⚄</span></button>
-          </div>
-          <div class="panel dice-options">
-            <div class="panel-title"><div><span class="section-kicker">ВЫБЕРИ СВОЙ КУБИК</span><h2>Тип и количество</h2></div><span class="config-icon">⚄</span></div>
-            <div class="dice-types" id="diceTypes">
-              <button class="dice-type active" data-sides="6"><span class="dice-sample">⚄</span><b>d6</b><small>Обычный</small></button>
-              <button class="dice-type" data-sides="4"><span class="dice-sample">◆</span><b>d4</b><small>Тетраэдр</small></button>
-              <button class="dice-type" data-sides="8"><span class="dice-sample">⬟</span><b>d8</b><small>Октаэдр</small></button>
-              <button class="dice-type" data-sides="10"><span class="dice-sample">⬡</span><b>d10</b><small>Десятигранный</small></button>
-              <button class="dice-type" data-sides="12"><span class="dice-sample">⬢</span><b>d12</b><small>Двенадцатигранный</small></button>
-              <button class="dice-type" data-sides="20"><span class="dice-sample">✧</span><b>d20</b><small>Для приключений</small></button>
-            </div>
-            <div class="field-group full"><label for="diceAmount">Сколько кубиков бросаем?</label><div class="stepper"><button data-step="-1" data-target="diceAmount" aria-label="Уменьшить">−</button><input id="diceAmount" type="number" min="1" max="10" value="1" /><button data-step="1" data-target="diceAmount" aria-label="Увеличить">+</button></div></div>
-            <div class="helper-note">♡ Максимум 10 кубиков за один бросок.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="page-picker" data-page="picker">
-        <div class="page-heading"><div><span class="section-kicker">КОГДА ВЫБРАТЬ СЛОЖНО</span><h1>Случайный выбор <span>⇄</span></h1><p>Вставь список вариантов, а мы выберем один за тебя.</p></div><div class="heading-stamp">PICK<br>ONE ♡</div></div>
-        <div class="picker-layout">
-          <div class="panel picker-editor"><div class="panel-title"><div><span class="section-kicker">СПИСОК ВАРИАНТОВ</span><h2>Что выбираем?</h2></div><span class="count-badge" id="pickerCount">0 вариантов</span></div>
-            <label class="field-label" for="pickerOptions">Введи варианты — каждый с новой строки</label>
-            <textarea id="pickerOptions" rows="11" placeholder="Например:\nПицца\nСуши\nБургер\nПаста"></textarea>
-            <div class="quick-actions"><button class="soft-button" id="pickerExample">Загрузить пример</button><button class="soft-button" id="pickerClear">Очистить</button></div>
-            <label class="check-line check-card"><input type="checkbox" id="pickerRemove" /> <span><b>Убирать выбранное из списка</b><small>Чтобы не выпадало повторно</small></span></label>
-          </div>
-          <div class="panel picker-result-panel"><div class="picker-orbit"><span>✦</span><div class="picker-orbit-inner">?</div><span>♡</span></div><span class="section-kicker">ВЫБОР СДЕЛАН</span><div class="picker-result" id="pickerResult">Кто же это будет?</div><p id="pickerSubtext">Твой список готов? Тогда нажимай!</p><button class="primary-button full-button" id="pickOne">Выбрать случайно <span>✦</span></button><button class="text-link" id="pickAgain">Выбрать ещё раз ↻</button></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-coin" data-page="coin">
-        <div class="page-heading"><div><span class="section-kicker">ДВА ВАРИАНТА — ОДИН ОТВЕТ</span><h1>Орёл или решка <span>☼</span></h1><p>Классическая монетка поможет разрешить любой дружеский спор.</p></div><div class="heading-stamp">50 / 50<br>CHANCE</div></div>
-        <div class="panel coin-page-panel"><div class="coin-stage"><div class="coin-shadow"></div><div class="large-coin" id="largeCoin"><div class="coin-side coin-front"><span>✿</span><b>ОРЁЛ</b></div><div class="coin-side coin-back"><span>☾</span><b>РЕШКА</b></div></div><div class="coin-sparkles">✦　♡　✧　✿</div></div><div class="coin-result" id="coinResult">Монетка уже готова к подбрасыванию</div><button class="primary-button coin-flip-button" id="flipCoin">Подбросить монетку <span>↗</span></button><div class="coin-score"><div><span id="headsCount">0</span><small>Орёл</small></div><div class="score-divider"></div><div><span id="tailsCount">0</span><small>Решка</small></div></div></div>
-      </section>
-
-      <section class="page" id="page-cards" data-page="cards">
-        <div class="page-heading"><div><span class="section-kicker">НЕБОЛЬШОЕ ПОСЛАНИЕ ДЛЯ ТЕБЯ</span><h1>Карты настроения <span>♡</span></h1><p>Выбери карту наугад и получи маленькую подсказку или вдохновение.</p></div><div class="heading-stamp">A LITTLE<br>MAGIC</div></div>
-        <div class="panel cards-draw-panel"><span class="section-kicker">ТВОЯ КАРТА НА СЕГОДНЯ</span><div class="mystic-card" id="mysticCard"><div class="mystic-pattern">✧　✿　☾<br>♡　✦　♡</div><div class="mystic-card-center">R<br><small>P</small></div><div class="mystic-card-bottom">RANDOM PATRON</div></div><div class="draw-result" id="cardResult"><b>Карта пока не выбрана</b><p>Нажми на кнопку, чтобы открыть своё послание.</p></div><button class="primary-button" id="drawCard">Вытянуть карту <span>♡</span></button><button class="text-link" id="resetCard">Вернуть карту в колоду ↻</button></div>
-      </section>
-
-      <section class="page" id="page-games" data-page="games">
-        <div class="page-heading"><div><span class="section-kicker">ВРЕМЯ НЕМНОГО ОТВЛЕЧЬСЯ</span><h1>Мини-игры <span>♧</span></h1><p>Небольшие игры на удачу и интуицию. Просто для хорошего настроения!</p></div><div class="heading-stamp">PLAY<br>TIME!</div></div>
-        <div class="games-grid">
-          <div class="panel game-panel"><div class="game-icon">🔮</div><span class="section-kicker">ИГРА 01</span><h2>Угадай число</h2><p>Я загадал число от 1 до 20. Сможешь угадать?</p><div class="guess-row"><input type="number" id="guessInput" min="1" max="20" placeholder="1–20" /><button class="primary-button" id="guessButton">Проверить</button></div><div class="game-message" id="guessMessage">У тебя 5 попыток. Поехали!</div><button class="text-link" id="newGuess">Новая игра ↻</button></div>
-          <div class="panel game-panel"><div class="game-icon">✊</div><span class="section-kicker">ИГРА 02</span><h2>Камень, ножницы, бумага</h2><p>Сыграем один раунд? Выбирай свой жест.</p><div class="rps-choices"><button data-rps="rock" aria-label="Камень">✊</button><button data-rps="scissors" aria-label="Ножницы">✌</button><button data-rps="paper" aria-label="Бумага">✋</button></div><div class="rps-result" id="rpsResult">Твой ход!</div></div>
-          <div class="panel game-panel fortune-game"><div class="game-icon">🌸</div><span class="section-kicker">ИГРА 03</span><h2>Предсказание дня</h2><p>Маленькое случайное предсказание — только для настроения.</p><div class="fortune-message" id="fortuneMessage">«Сегодня может случиться что-то хорошее»</div><button class="primary-button" id="fortuneButton">Получить предсказание <span>✦</span></button></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-history" data-page="history">
-        <div class="page-heading"><div><span class="section-kicker">ТВОИ МОМЕНТЫ СЛУЧАЙНОСТИ</span><h1>История <span>◷</span></h1><p>Здесь собраны последние результаты твоих рандомайзеров на этом устройстве.</p></div><div class="heading-stamp">YOUR<br>STORY</div></div>
-        <div class="panel history-panel"><div class="panel-title"><div><span class="section-kicker">ЖУРНАЛ РЕЗУЛЬТАТОВ</span><h2>Последние события</h2></div><button class="soft-button danger-soft" id="clearHistory">Очистить историю</button></div><div id="historyList" class="history-list"><div class="empty-state"><span>♡</span><b>Пока здесь тихо</b><p>Сделай первый случайный выбор — и он появится здесь.</p></div></div></div>
-      </section>
-
-      <section class="page" id="page-about" data-page="about">
-        <div class="page-heading"><div><span class="section-kicker">НЕБОЛЬШОЙ УГОЛОК В ИНТЕРНЕТЕ</span><h1>О Random Patron <span>♡</span></h1><p>Место, где даже обычный выбор становится немного волшебнее.</p></div><div class="heading-stamp">ABOUT<br>US</div></div>
-        <div class="about-hero panel"><img src="assets/club-members.webp" alt="Четыре участницы литературного клуба" loading="lazy" /><div><span class="section-kicker">ПРИВЕТ ОТ КЛУБА</span><h2>Рады, что ты заглянул!</h2><p>Random Patron — это коллекция простых и приятных инструментов для случайного выбора. Мы создали этот маленький уголок, чтобы было легче решать, во что поиграть, что посмотреть, кому выпадет первый ход или какое число выбрать.</p><p>Сайт вдохновлён эстетикой визуальных новелл, школьных клубов и нежной пастельной графикой. Здесь нет правильных ответов — только варианты и немного удачи.</p><div class="about-sign">С теплом, команда Random Patron ♡</div></div></div>
-        <div class="about-values"><div class="panel"><span>✿</span><b>Просто</b><small>Понятные инструменты без лишних сложностей.</small></div><div class="panel"><span>♡</span><b>Уютно</b><small>Немного эстетики даже в повседневных задачах.</small></div><div class="panel"><span>✦</span><b>Локально</b><small>История хранится в браузере на твоём устройстве.</small></div></div>
-      </section>
-
-      <section class="page" id="page-gallery" data-page="gallery">
-        <div class="page-heading"><div><span class="section-kicker">ЗНАКОМЬСЯ С НАШИМ КЛУБОМ</span><h1>Галерея персонажей <span>♡</span></h1><p>Небольшая коллекция иллюстраций в аниме-эстетике. Каждая картинка ведёт к странице автора на Pixabay.</p></div><div class="heading-stamp">CLUB<br>FRIENDS</div></div>
-        <div class="gallery-banner panel">
-          <img src="assets/club-members.webp" alt="Участницы литературного клуба вместе" loading="lazy">
-          <div><span class="section-kicker">ПОСЛЕ УРОКОВ — В КЛУБ</span><h2>Здесь всегда найдётся место для новой истории</h2><p>Лови настроение весеннего школьного клуба: книги, идеи, дружеские разговоры и немного случайной магии.</p><button class="primary-button" data-route="wheel">Проверить удачу ♡</button></div>
-        </div>
-        <div class="scene-collection">
-          <article class="scene-card panel"><img src="assets/classroom.webp" alt="Класс литературного клуба" loading="lazy"><div><span>01 / КЛУБНАЯ КОМНАТА</span><h3>Место встреч</h3><p>Здесь начинаются разговоры, стихи и новые идеи.</p></div></article>
-          <article class="scene-card panel"><img src="assets/club-members.webp" alt="Героини Doki Doki Literature Club в классе" loading="lazy"><div><span>02 / ВСТРЕЧА</span><h3>Весь литературный клуб</h3><p>Четыре совершенно разных характера — и одна общая комната.</p></div></article>
-          <article class="scene-card panel"><img src="assets/yuri.webp" alt="Юри с книгой" loading="lazy"><div><span>03 / ТИХИЙ ЧАС</span><h3>Время для чтения</h3><p>Немного тишины, любимая книга и чашка чая.</p></div></article>
-        </div>
-        <div class="gallery-subheading"><span class="section-kicker">НАШИ ПЕРСОНАЖИ</span><h2>У каждого своя история ♡</h2></div>
-        <div class="character-gallery">
-          <article class="character-card panel"><div class="character-photo"><img src="assets/sayori.webp" alt="Сайори из Doki Doki Literature Club" loading="lazy"><span class="character-ribbon">СОЛНЕЧНОЕ НАСТРОЕНИЕ</span></div><div class="character-info"><div><h2>Сайори</h2><span>Энергия и дружелюбие</span></div><p>Жизнерадостная участница клуба, которая старается поддержать друзей и добавить в каждый день немного улыбок.</p><span class="character-origin">Doki Doki Literature Club</span></div></article>
-          <article class="character-card panel"><div class="character-photo"><img src="assets/yuri.webp" alt="Юри из Doki Doki Literature Club" loading="lazy"><span class="character-ribbon lilac-ribbon">ТИХОЕ ВДОХНОВЕНИЕ</span></div><div class="character-info"><div><h2>Юри</h2><span>Книги и размышления</span></div><p>Спокойная и вдумчивая любительница литературы, которая особенно ценит атмосферные истории и чтение.</p><span class="character-origin">Doki Doki Literature Club</span></div></article>
-          <article class="character-card panel"><div class="character-photo"><img src="assets/monika.webp" alt="Моника из Doki Doki Literature Club" loading="lazy"><span class="character-ribbon peach-ribbon">ЛИДЕРСТВО И МУЗЫКА</span></div><div class="character-info"><div><h2>Моника</h2><span>Председатель клуба</span></div><p>Уверенная и организованная руководительница литературного клуба, которая любит музыку и творчество.</p><span class="character-origin">Doki Doki Literature Club</span></div></article>
-          <article class="character-card panel"><div class="character-photo"><img src="assets/natsuki.webp" alt="Нацуки из Doki Doki Literature Club" loading="lazy"><span class="character-ribbon mint-ribbon">МАНГА И ВЫПЕЧКА</span></div><div class="character-info"><div><h2>Нацуки</h2><span>Яркий характер</span></div><p>Любит мангу, сладкую выпечку и не всегда показывает окружающим свою мягкую сторону.</p><span class="character-origin">Doki Doki Literature Club</span></div></article>
-        </div>
-        <div class="image-credit panel"><span>ⓘ</span><p>Иллюстрации и фон в этой личной сборке взяты из изображений, которые ты загрузил в чат. Random Patron — неофициальный фан-проект по мотивам Doki Doki Literature Club.</p></div>
-      </section>
-
-      <section class="page" id="page-themes" data-page="themes">
-        <div class="page-heading"><div><span class="section-kicker">ВЫБЕРИ СВОЁ НАСТРОЕНИЕ</span><h1>Темы оформления <span>✿</span></h1><p>Меняй палитру сайта одним нажатием. Выбранная тема сохранится в браузере.</p></div><div class="heading-stamp">YOUR<br>STYLE</div></div>
-        <div class="theme-intro panel"><div class="theme-flower">✿</div><div><span class="section-kicker">МАЛЕНЬКОЕ ПРЕОБРАЖЕНИЕ</span><h2>Какой сегодня цвет у твоего настроения?</h2><p>Каждая тема меняет основные акценты, кнопки, навигацию и декоративные элементы.</p></div></div>
-        <div class="theme-gallery">
-          <button class="theme-card active" data-skin="sakura"><span class="theme-preview sakura-preview" style="background-image:url(assets/classroom.webp)"><b>♡</b></span><span class="theme-meta"><b>Сакура</b><small>Нежно-розовая классика</small></span><span class="theme-check">✓</span></button>
-          <button class="theme-card" data-skin="lavender"><span class="theme-preview lavender-preview" style="background-image:url(assets/yuri.webp)"><b>✧</b></span><span class="theme-meta"><b>Лавандовый вечер</b><small>Сиреневые и сливовые оттенки</small></span><span class="theme-check">✓</span></button>
-          <button class="theme-card" data-skin="strawberry"><span class="theme-preview strawberry-preview" style="background-image:url(assets/sayori.webp)"><b>♥</b></span><span class="theme-meta"><b>Клубничный десерт</b><small>Яркий розовый и тёплый кремовый</small></span><span class="theme-check">✓</span></button>
-          <button class="theme-card" data-skin="midnight"><span class="theme-preview midnight-preview" style="background-image:url(assets/natsuki.webp)"><b>☾</b></span><span class="theme-meta"><b>Полуночный клуб</b><small>Тёмная сливовая палитра</small></span><span class="theme-check">✓</span></button>
-        </div>
-        <div class="theme-tip panel"><span>✦</span><p>Тёмный режим можно включить отдельно кнопкой луны в верхней панели. Он работает вместе с выбранной палитрой.</p></div>
-      </section>
-
-      <section class="page" id="page-achievements" data-page="achievements">
-        <div class="page-heading"><div><span class="section-kicker">ТВОИ МАЛЕНЬКИЕ ПОБЕДЫ</span><h1>Достижения клуба <span>★</span></h1><p>Пользуйся инструментами, играй и открывай новые значки. Прогресс хранится на этом устройстве.</p></div><div class="heading-stamp">BADGE<br>BOOK</div></div>
-        <div class="achievement-summary panel"><div class="achievement-medal">★</div><div class="achievement-summary-copy"><span class="section-kicker">КОЛЛЕКЦИЯ ДОСТИЖЕНИЙ</span><h2><strong id="achievementUnlocked">0</strong> / <span id="achievementTotal">9</span> открыто</h2><p>Каждое действие приближает тебя к следующей награде.</p><div class="achievement-progress"><span id="achievementProgress"></span></div></div><div class="achievement-percent" id="achievementPercent">0%</div></div>
-        <div class="achievement-grid" id="achievementGrid"></div>
-        <div class="achievement-note panel"><span>♡</span><p>Достижения сохраняются отдельно от журнала истории, поэтому их можно собирать дальше, даже если очистить список последних результатов.</p></div>
-      </section>
-
-      <footer class="site-footer"><div class="footer-brand">random<span>patron</span> <b>♡</b></div><div>Маленькая случайность — большое настроение.</div><div class="footer-right">© 2026 Random Patron <span>✿</span></div></footer>
-    </main>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__mark"><svg class="i" aria-hidden="true"><use href="#i-flower-f"/></svg></div>
+    <div class="splash__name" id="splashName"></div>
+    <div class="splash__bar"><i></i></div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="modal-backdrop" id="settingsModal" hidden><div class="settings-modal panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="modal-close" id="settingsClose" aria-label="Закрыть">×</button><span class="section-kicker">НАСТРОЙКИ КЛУБА</span><h2 id="settingsTitle">Немного под себя</h2><label class="check-line check-card"><input type="checkbox" id="motionToggle" checked /> <span><b>Анимации и лепестки</b><small>Включить декоративные движения</small></span></label><label class="check-line check-card"><input type="checkbox" id="soundToggle" /> <span><b>Звуки интерфейса</b><small>Нежный звук при случайном выборе</small></span></label><label class="field-label font-size-label" for="fontScale">Размер текста</label><select id="fontScale" class="font-scale-select"><option value="normal">Компактный</option><option value="large">Крупный (по умолчанию)</option><option value="larger">Очень крупный</option></select><p class="helper-note">Настройки сохраняются в этом браузере.</p><button class="primary-button full-button" id="settingsDone">Готово ♡</button></div></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__img"></div><div class="backdrop__veil"></div><div class="backdrop__dots"></div>
+    <i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i>
+  </div>
+  <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <script src="app.js"></script>
+  <div class="app">
+    <!-- ============ Боковое меню ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Меню сайта">
+      <div class="sb-top">
+        <a class="brand" href="#home" aria-label="Random Patron — на главную">
+          <span class="brand__mark"><svg class="i" aria-hidden="true"><use href="#i-flower-f"/></svg></span>
+          <span class="brand__name">random<span>patron</span></span>
+          <span class="brand__heart"><svg class="i" aria-hidden="true"><use href="#i-heart-f"/></svg></span>
+        </a>
+      </div>
+
+      <div class="sidebar__scroll">
+        <div class="sb-note">
+          <p id="sbNote">«Даже маленькая случайность может стать началом большой истории»</p>
+          <small>— клуб литературы ♡</small>
+        </div>
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <span class="nav__ind" id="navInd" aria-hidden="true"></span>
+          <a class="nav__item" href="#home" data-route="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Главная</span></a>
+          <div class="nav__label">РАНДОМАЙЗЕРЫ</div>
+          <a class="nav__item" href="#wheel" data-route="wheel"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg><span>Колесо фортуны</span></a>
+          <a class="nav__item" href="#numbers" data-route="numbers"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg><span>Случайные числа</span></a>
+          <a class="nav__item" href="#dice" data-route="dice"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg><span>Кубики</span></a>
+          <a class="nav__item" href="#picker" data-route="picker"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Выбор и команды</span></a>
+          <a class="nav__item" href="#coin" data-route="coin"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><span>Монетка</span></a>
+          <a class="nav__item" href="#cards" data-route="cards"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg><span>Карты настроения</span></a>
+          <div class="nav__label">ДЛЯ ОТДЫХА</div>
+          <a class="nav__item" href="#roulette" data-route="roulette"><svg class="i" aria-hidden="true"><use href="#i-party"/></svg><span>Рулетка</span><span class="nav__tag">NEW</span></a>
+          <a class="nav__item" href="#games" data-route="games"><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg><span>Мини-игры</span></a>
+          <div class="nav__label">МИР КЛУБА</div>
+          <a class="nav__item" href="#gallery" data-route="gallery"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span>Галерея</span></a>
+          <a class="nav__item" href="#themes" data-route="themes"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg><span>Темы оформления</span></a>
+          <a class="nav__item" href="#achievements" data-route="achievements"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg><span>Достижения</span></a>
+          <a class="nav__item" href="#history" data-route="history"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>История</span></a>
+          <a class="nav__item" href="#about" data-route="about"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>О проекте</span></a>
+        </nav>
+      </div>
+
+      <div class="sb-bottom">
+        <div class="player" id="player">
+          <span class="player__disc" aria-hidden="true"></span>
+          <span class="player__meta"><b>Весенний этюд</b><small id="musicStatus">Мелодия выключена</small></span>
+          <button class="player__btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Включить фоновую мелодию"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div class="player__wave" id="playerWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="sb-foot"><span>сделано с любовью</span><b><svg class="i" aria-hidden="true"><use href="#i-heart-f"/></svg></b></div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ Контент ============ -->
+    <div class="content">
+      <div class="content__inner">
+        <header class="topbar" id="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <div class="crumbs"><span>Литературный клуб</span><b>/</b><strong id="crumb">Главная</strong></div>
+          <div class="topbar__spacer"></div>
+          <div class="topbar__actions">
+            <button class="search-btn" id="searchBtn" type="button" aria-label="Быстрый поиск по сайту"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Найти инструмент…</span><kbd>Ctrl K</kbd></button>
+            <div class="status-pill"><i></i>клуб открыт</div>
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тёмную тему" title="Светлая / тёмная тема"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button class="icon-btn" id="settingsBtn" type="button" aria-label="Открыть настройки" title="Настройки"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+            <span class="avatar" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-heart-f"/></svg></span>
+          </div>
+        </header>
+
+        <main id="main" tabindex="-1">
+
+          <!-- ========== ГЛАВНАЯ ========== -->
+          <section class="page" id="page-home" data-page="home" data-title="Главная" aria-label="Главная">
+            <div class="hero reveal" id="hero" data-scene="day">
+              <div class="hero__room"><img src="assets/classroom.webp" alt="" fetchpriority="high"></div>
+              <div class="hero__shade hero__shade--day"></div><div class="hero__shade hero__shade--sunset"></div><div class="hero__shade hero__shade--night"></div>
+              <div class="hero__sky" aria-hidden="true">
+                <div class="sky-rays"></div><div class="sky-sun"></div><div class="sky-moon"></div>
+                <div class="sky-stars" id="skyStars"></div>
+              </div>
+              <div class="hero__chars"><img src="assets/club-header.webp" alt="Четыре участницы литературного клуба — Сайори, Юри, Моника и Нацуки — вместе" fetchpriority="high"></div>
+              <div class="hero__deco" aria-hidden="true">
+                <span class="sticker sticker--a">just for fun ♡</span>
+                <span class="sticker sticker--b">make a wish ✿</span>
+              </div>
+              <div class="hero__copy">
+                <span class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-flower-f"/></svg>Твоя комната случайностей</span>
+                <h1 class="hero__title"><span class="w1" data-split>Random</span><span class="w2">Patron</span><span class="hero__heart"><svg class="i" aria-hidden="true"><use href="#i-heart-f"/></svg></span></h1>
+                <p class="hero__lead">Иногда лучший план — довериться случаю. Крути, бросай, тяни карты и находи вдохновение!</p>
+                <div class="hero__cta">
+                  <a class="btn btn--primary btn--xl" href="#wheel" data-magnetic>Попробовать удачу<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+                  <button class="btn btn--xl" id="surpriseBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Удиви меня</button>
+                </div>
+                <div class="hero__facts"><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>8 инструментов</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>честный рандом</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>без регистрации</span></div>
+              </div>
+              <div class="seg scene-picker" id="sceneSeg" role="group" aria-label="Время суток в комнате">
+                <span class="seg__thumb"></span>
+                <button class="seg__btn is-active" type="button" data-scene="day"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg> День</button>
+                <button class="seg__btn" type="button" data-scene="sunset"><svg class="i" aria-hidden="true"><use href="#i-sunset"/></svg> Закат</button>
+                <button class="seg__btn" type="button" data-scene="night"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg> Ночь</button>
+              </div>
+            </div>
+
+            <div class="welcome reveal">
+              <div><span class="kicker">Добро пожаловать в клуб</span><h2>Что будем рандомить сегодня? <svg class="i" aria-hidden="true"><use href="#i-spark-f"/></svg></h2></div>
+              <span class="date-chip" id="todayDate">Хорошего дня!</span>
+            </div>
+
+            <div class="tools">
+              <a class="tool tilt reveal" href="#wheel" data-tilt data-c="rose"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg></span><span class="tool__tag">ПОПУЛЯРНОЕ</span></div>
+                <div class="tool__art" data-art="wheel"></div>
+                <h3>Колесо фортуны</h3><p>Пусть колесо решит за тебя. Добавь свои варианты!</p>
+                <span class="tool__go">Открыть колесо<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#numbers" data-tilt data-c="lilac"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg></span><span class="tool__tag">БЫСТРО</span></div>
+                <div class="tool__art" data-art="numbers"></div>
+                <h3>Случайные числа</h3><p>Одно число или целая серия — задавай диапазон.</p>
+                <span class="tool__go">Сгенерировать<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#dice" data-tilt data-c="peach"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg></span><span class="tool__tag">НА УДАЧУ</span></div>
+                <div class="tool__art" data-art="dice"></div>
+                <h3>Кубики</h3><p>Настоящие 3D-кости: от d6 до легендарного d20.</p>
+                <span class="tool__go">Бросить кубик<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#picker" data-tilt data-c="mint"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></span><span class="tool__tag">ТВОЙ ВЫБОР</span></div>
+                <div class="tool__art" data-art="picker"></div>
+                <h3>Выбор и команды</h3><p>Выбери победителя из списка или раздели всех на команды.</p>
+                <span class="tool__go">Выбрать за меня<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#coin" data-tilt data-c="gold"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span><span class="tool__tag">50 / 50</span></div>
+                <div class="tool__art" data-art="coin"></div>
+                <h3>Орёл или решка</h3><p>Самый честный способ решить спор из двух вариантов.</p>
+                <span class="tool__go">Подбросить<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#cards" data-tilt data-c="violet"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg></span><span class="tool__tag">ВДОХНОВЕНИЕ</span></div>
+                <div class="tool__art" data-art="cards"></div>
+                <h3>Карты настроения</h3><p>Вытяни карту и получи маленькое послание на день.</p>
+                <span class="tool__go">Вытянуть карту<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#roulette" data-tilt data-c="sky"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-party"/></svg></span><span class="tool__tag">NEW</span></div>
+                <div class="tool__art" data-art="roulette"></div>
+                <h3>Рулетка-хлопушка</h3><p>Шесть ячеек, одна с конфетти. Играем по очереди!</p>
+                <span class="tool__go">Крутить барабан<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+              <a class="tool tilt reveal" href="#games" data-tilt data-c="lilac"><span class="glare"></span>
+                <div class="tool__top"><span class="tool__icon"><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg></span><span class="tool__tag">ДЛЯ ОТДЫХА</span></div>
+                <div class="tool__art" data-art="games"></div>
+                <h3>Мини-игры</h3><p>Угадай число, камень-ножницы-бумага и магический шар.</p>
+                <span class="tool__go">Играть<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a>
+            </div>
+
+            <div class="widgets">
+              <article class="panel widget quote reveal">
+                <div class="widget__top"><span class="kicker">Мысль дня</span>
+                  <span class="row" style="gap:.3rem"><button class="icon-btn" id="quoteCopy" type="button" aria-label="Скопировать цитату" style="width:2.2rem;height:2.2rem"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="icon-btn" id="quoteNew" type="button" aria-label="Другая цитата" style="width:2.2rem;height:2.2rem"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button></span></div>
+                <p class="quote__text" id="quoteText" aria-live="polite"></p>
+                <span class="quote__by">— Random Patron ♡</span>
+              </article>
+              <article class="panel widget luck reveal">
+                <span class="kicker">Удача дня</span>
+                <div class="luck__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" id="luckFg" cx="50" cy="50" r="46"/></svg><span class="luck__val" id="luckVal">0%</span></div>
+                <div class="luck__meta"><span class="badge">Число: <b id="luckNum">7</b></span><span class="badge"><i class="luck__swatch" id="luckColor"></i><span id="luckColorName">розовый</span></span></div>
+                <p class="luck__tip" id="luckTip"></p>
+              </article>
+              <article class="panel widget stats reveal">
+                <span class="kicker">Твоя статистика</span>
+                <div class="stats__num"><span id="statTotal">0</span><small>решений</small></div>
+                <div class="stats__fav" id="statFav"><svg class="i" aria-hidden="true"><use href="#i-spark-f"/></svg>Любимое: пока не выбрано</div>
+                <div class="stats__bars" id="statBars" aria-hidden="true"></div>
+                <span class="stats__flower" aria-hidden="true"><svg class="i i--xl" aria-hidden="true"><use href="#i-flower-f"/></svg></span>
+              </article>
+            </div>
+
+            <section class="panel showcase reveal" aria-label="Знакомство с клубом">
+              <div class="showcase__head"><div><span class="kicker">Знакомься с клубом</span><h2>Маленькая галерея больших улыбок</h2></div><a class="btn btn--soft" href="#gallery">Открыть галерею<svg class="i" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></div>
+              <div class="people">
+                <button class="person reveal" type="button" data-pos="sayori" data-lightbox data-group="people" data-src="assets/sayori.webp" data-title="Сайори" data-sub="Энергия и улыбки"><span class="person__img"><img src="assets/sayori.webp" alt="Сайори из Doki Doki Literature Club" loading="lazy"><span class="person__zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></span><b>Сайори</b><small>энергия и улыбки</small></button>
+                <button class="person reveal" type="button" data-pos="yuri" data-lightbox data-group="people" data-src="assets/yuri.webp" data-title="Юри" data-sub="Книги и вдохновение"><span class="person__img"><img src="assets/yuri.webp" alt="Юри из Doki Doki Literature Club" loading="lazy"><span class="person__zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></span><b>Юри</b><small>книги и вдохновение</small></button>
+                <button class="person reveal" type="button" data-pos="monika" data-lightbox data-group="people" data-src="assets/monika.webp" data-title="Моника" data-sub="Лидерство и музыка"><span class="person__img"><img src="assets/monika.webp" alt="Моника из Doki Doki Literature Club" loading="lazy"><span class="person__zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></span><b>Моника</b><small>лидерство и музыка</small></button>
+                <button class="person reveal" type="button" data-pos="natsuki" data-lightbox data-group="people" data-src="assets/natsuki.webp" data-title="Нацуки" data-sub="Манга и выпечка"><span class="person__img"><img src="assets/natsuki.webp" alt="Нацуки из Doki Doki Literature Club" loading="lazy"><span class="person__zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></span><b>Нацуки</b><small>манга и выпечка</small></button>
+              </div>
+              <div class="showcase__note"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg><div><b>Музыка для спокойного настроения</b><small>Оригинальная мелодия создаётся прямо в браузере синтезатором — без сторонних треков и загрузок.</small></div><button class="btn btn--soft" id="musicBtnHome" type="button"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Слушать</button></div>
+            </section>
+            <p class="closing reveal"><svg class="i" aria-hidden="true"><use href="#i-flower-f"/></svg>У каждого дня есть место для маленького чуда<svg class="i" aria-hidden="true"><use href="#i-flower-f"/></svg></p>
+          </section>
+
+          <!-- ========== КОЛЕСО ========== -->
+          <section class="page" id="page-wheel" data-page="wheel" data-title="Колесо фортуны" aria-label="Колесо фортуны">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Пусть судьба решит</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg>Колесо фортуны</h1><p class="page__lead">Добавь варианты и крути колесо. Кто знает, что выпадет?</p></div>
+              <div class="host" id="host-wheel" data-host="sayori"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Сайори</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <div class="split">
+              <section class="panel panel--window reveal" aria-label="Колесо">
+                <div class="win-bar"><i></i><i></i><i></i><span>wheel.exe</span><em><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg> <kbd>Пробел</kbd> — крутить</em></div>
+                <div class="stage">
+                  <div class="wheel-scene" id="wheelScene">
+                    <div class="wheel-glow"></div>
+                    <div class="wheel-pointer" id="wheelPointer"><div class="wheel-pointer__drop"></div></div>
+                    <div class="wheel-rotor" id="wheelRotor"></div>
+                  </div>
+                  <div class="result" id="wheelResult" aria-live="polite"><span class="result__kicker">ТВОЙ РЕЗУЛЬТАТ</span><strong class="result__main">Колесо ждёт решения…</strong><span class="result__sub">Нажми на кнопку, чтобы запустить вращение</span></div>
+                  <button class="btn btn--primary btn--xl" id="spinWheel" type="button" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-spark-f"/></svg>Крутить колесо</button>
+                  <div class="recent" id="wheelRecent" aria-label="Последние результаты"></div>
+                </div>
+              </section>
+              <section class="panel editor reveal" aria-label="Варианты">
+                <div class="panel__title"><div><span class="kicker">Настрой свой рандом</span><h2>Варианты ответа</h2></div><span class="badge" id="wheelCount">0 шт.</span></div>
+                <label class="field__label" for="wheelOptions">Каждый вариант — с новой строки</label>
+                <textarea class="textarea" id="wheelOptions" rows="8" spellcheck="false"></textarea>
+                <div class="row" style="margin-top:.7rem"><button class="btn btn--soft btn--sm" id="wheelShuffle" type="button"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg>Перемешать</button><button class="btn btn--soft btn--sm" id="wheelSort" type="button">А–Я</button><button class="btn btn--ghost btn--sm btn--danger" id="wheelClear" type="button"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Очистить</button></div>
+                <div class="divider"></div>
+                <span class="field__label">Готовые наборы</span>
+                <div class="chips" id="wheelPresets"></div>
+                <div class="divider"></div>
+                <span class="field__label">Цвета на колесе</span>
+                <ul class="legend" id="wheelLegend" aria-label="Варианты на колесе"></ul>
+                <label class="switch-card" style="margin-top:1rem"><input type="checkbox" id="wheelRemove"><span class="switch-card__text"><b>Убирать выпавший вариант</b><small>Чтобы не выпадал повторно</small></span><span class="switch"></span></label>
+                <p class="hint" style="margin-top:.8rem"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg> От 2 до 24 вариантов. Пустые строки не учитываются.</p>
+              </section>
+            </div>
+          </section>
+
+          <!-- ========== ЧИСЛА ========== -->
+          <section class="page" id="page-numbers" data-page="numbers" data-title="Случайные числа" aria-label="Случайные числа">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Числа не врут (почти)</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg>Генератор чисел</h1><p class="page__lead">Выбери диапазон и получи случайное число или целую последовательность.</p></div>
+              <div class="host" id="host-numbers" data-host="yuri"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Юри</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <div class="split split--even">
+              <section class="panel editor reveal" aria-label="Параметры">
+                <div class="panel__title"><div><span class="kicker">Твои параметры</span><h2>Настрой диапазон</h2></div></div>
+                <div class="range-row">
+                  <label class="field"><span class="field__label">От</span><input class="input" id="numMin" type="number" value="1" inputmode="numeric"></label>
+                  <span class="range-row__dash">—</span>
+                  <label class="field" style="margin:0"><span class="field__label">До</span><input class="input" id="numMax" type="number" value="100" inputmode="numeric"></label>
+                </div>
+                <div class="chips" id="numPresets" style="margin-top:.8rem"></div>
+                <div class="field" style="margin-top:1.2rem"><span class="field__label">Сколько чисел</span>
+                  <div class="stepper"><button type="button" data-step="-1" data-target="numAmount" aria-label="Меньше">−</button><input class="input" id="numAmount" type="number" min="1" max="100" value="1" inputmode="numeric"><button type="button" data-step="1" data-target="numAmount" aria-label="Больше">+</button></div></div>
+                <label class="switch-card" style="margin-top:1.1rem"><input type="checkbox" id="numUnique"><span class="switch-card__text"><b>Без повторений</b><small>Каждое число в серии будет уникальным</small></span><span class="switch"></span></label>
+                <label class="switch-card"><input type="checkbox" id="numSort"><span class="switch-card__text"><b>Сортировать по возрастанию</b><small>Удобно для списков и розыгрышей</small></span><span class="switch"></span></label>
+                <button class="btn btn--primary btn--xl btn--block" id="genNumbers" type="button" style="margin-top:1.2rem" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-spark-f"/></svg>Сгенерировать</button>
+              </section>
+              <section class="panel panel--window reveal" aria-label="Результат">
+                <div class="win-bar"><i></i><i></i><i></i><span>numbers.exe</span><em><kbd>Enter</kbd> — ещё раз</em></div>
+                <div class="stage">
+                  <div class="num-display" id="numDisplay"><div class="reels" id="numReels"></div><div class="balls" id="numBalls" hidden></div></div>
+                  <p class="num-cap" id="numCaption">Здесь появится число, которое выберет случай.</p>
+                  <div class="stats-row" id="numStats"></div>
+                  <div class="row"><button class="btn btn--soft" id="copyNumbers" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать результат</button></div>
+                  <div class="recent" id="numRecent" aria-label="Недавние результаты"></div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- ========== КУБИКИ ========== -->
+          <section class="page" id="page-dice" data-page="dice" data-title="Кубики" aria-label="Кубики">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Проверь свою удачу</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg>Кубики</h1><p class="page__lead">Выбери тип кубика, количество и модификатор — и вперёд!</p></div>
+              <div class="host" id="host-dice" data-host="natsuki"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Нацуки</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <div class="split">
+              <section class="panel panel--window reveal" aria-label="Игровой стол">
+                <div class="win-bar"><i></i><i></i><i></i><span>dice.exe</span><em><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg> <kbd>Пробел</kbd> — бросить</em></div>
+                <div class="stage">
+                  <div class="dice-table" id="diceTable" aria-live="polite"></div>
+                  <div class="dice-total" id="diceTotal">Готов к броску?</div>
+                  <button class="btn btn--primary btn--xl" id="rollDice" type="button" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg>Бросить кубики</button>
+                  <div class="roll-log" id="diceLog" aria-label="Последние броски"></div>
+                </div>
+              </section>
+              <section class="panel editor reveal" aria-label="Настройки кубиков">
+                <div class="panel__title"><div><span class="kicker">Выбери свой кубик</span><h2>Тип и количество</h2></div></div>
+                <div class="dice-kinds" id="diceKinds" role="radiogroup" aria-label="Тип кубика"></div>
+                <div class="split split--even" style="gap:.8rem;margin-top:1.3rem">
+                  <div class="field"><span class="field__label">Сколько кубиков</span><div class="stepper"><button type="button" data-step="-1" data-target="diceAmount" aria-label="Меньше">−</button><input class="input" id="diceAmount" type="number" min="1" max="10" value="1"><button type="button" data-step="1" data-target="diceAmount" aria-label="Больше">+</button></div></div>
+                  <div class="field" style="margin:0"><span class="field__label">Модификатор</span><div class="stepper"><button type="button" data-step="-1" data-target="diceMod" aria-label="Меньше">−</button><input class="input" id="diceMod" type="number" min="-99" max="99" value="0"><button type="button" data-step="1" data-target="diceMod" aria-label="Больше">+</button></div></div>
+                </div>
+                <p class="hint" style="margin-top:1rem"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg> До 10 кубиков за бросок. Модификатор прибавляется к сумме — как в настольных играх.</p>
+              </section>
+            </div>
+          </section>
+
+          <!-- ========== ВЫБОР И КОМАНДЫ ========== -->
+          <section class="page" id="page-picker" data-page="picker" data-title="Выбор и команды" aria-label="Выбор и команды">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Когда выбрать сложно</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg>Выбор и команды</h1><p class="page__lead">Вставь список — выберем победителя или разделим всех на команды.</p></div>
+              <div class="host" id="host-picker" data-host="monika"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Моника</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <div class="split split--even">
+              <section class="panel editor reveal" aria-label="Список">
+                <div class="panel__title"><div><span class="kicker">Список вариантов</span><h2>Что выбираем?</h2></div><span class="badge" id="pickCount">0</span></div>
+                <label class="field__label" for="pickOptions">Каждый вариант — с новой строки</label>
+                <textarea class="textarea" id="pickOptions" rows="9" spellcheck="false" placeholder="Например:&#10;Пицца&#10;Суши&#10;Бургер&#10;Паста"></textarea>
+                <div class="row" style="margin-top:.7rem"><button class="btn btn--soft btn--sm" id="pickExample" type="button"><svg class="i" aria-hidden="true"><use href="#i-scroll"/></svg>Пример</button><button class="btn btn--ghost btn--sm btn--danger" id="pickClear" type="button"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Очистить</button></div>
+                <div class="divider"></div>
+                <div class="field" id="pickNField"><span class="field__label">Сколько выбрать</span><div class="stepper"><button type="button" data-step="-1" data-target="pickN" aria-label="Меньше">−</button><input class="input" id="pickN" type="number" min="1" max="10" value="1"><button type="button" data-step="1" data-target="pickN" aria-label="Больше">+</button></div></div>
+                <div class="field" id="pickTeamsField" hidden><span class="field__label">Сколько команд</span><div class="stepper"><button type="button" data-step="-1" data-target="pickTeams" aria-label="Меньше">−</button><input class="input" id="pickTeams" type="number" min="2" max="8" value="2"><button type="button" data-step="1" data-target="pickTeams" aria-label="Больше">+</button></div></div>
+                <label class="switch-card" id="pickRemoveCard" style="margin-top:1rem"><input type="checkbox" id="pickRemove"><span class="switch-card__text"><b>Убирать выбранное из списка</b><small>Чтобы не выпадало повторно</small></span><span class="switch"></span></label>
+              </section>
+              <section class="panel panel--window reveal" aria-label="Результат">
+                <div class="win-bar"><i></i><i></i><i></i><span>picker.exe</span><em><kbd>Enter</kbd> — выбрать</em></div>
+                <div class="stage">
+                  <div class="seg" id="pickModeSeg" role="tablist" aria-label="Режим"><span class="seg__thumb"></span><button class="seg__btn is-active" type="button" role="tab" data-mode="pick"><svg class="i" aria-hidden="true"><use href="#i-crown"/></svg> Выбрать</button><button class="seg__btn" type="button" role="tab" data-mode="teams"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> Команды</button></div>
+                  <div class="slot" id="pickSlot" style="margin-top:.8rem"><div class="slot__window"><div class="slot__name" id="pickName" aria-live="polite">Кто же это будет?</div></div></div>
+                  <div class="pick-chips" id="pickChips" aria-hidden="true"></div>
+                  <div class="pick-results" id="pickResults"></div>
+                  <div class="teams" id="pickTeamsOut" hidden></div>
+                  <button class="btn btn--primary btn--xl" id="pickBtn" type="button" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-spark-f"/></svg>Выбрать случайно</button>
+                  <button class="text-btn" id="pickAgain" type="button" hidden>Ещё раз<svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- ========== МОНЕТКА ========== -->
+          <section class="page" id="page-coin" data-page="coin" data-title="Орёл или решка" aria-label="Орёл или решка">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Два варианта — один ответ</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg>Орёл или решка</h1><p class="page__lead">Классическая монетка поможет разрешить любой дружеский спор.</p></div>
+              <div class="host" id="host-coin" data-host="sayori"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Сайори</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <section class="panel panel--window reveal" aria-label="Монетка">
+              <div class="win-bar"><i></i><i></i><i></i><span>coin.exe</span><em><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg> <kbd>Пробел</kbd> — подбросить</em></div>
+              <div class="stage" style="padding-top:2rem">
+                <div class="coin-stage" id="coinStage">
+                  <div class="coin-shadow" id="coinShadow"></div>
+                  <div class="coin-fly" id="coinFly"><div class="coin3d" id="coin3d"></div></div>
+                </div>
+                <div class="result" id="coinResult" aria-live="polite"><span class="result__kicker">ИТОГ БРОСКА</span><strong class="result__main">Монетка готова к подбрасыванию</strong></div>
+                <button class="btn btn--primary btn--xl" id="flipCoin" type="button" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg>Подбросить монетку</button>
+                <div class="coin-ratio" aria-hidden="true"><i id="coinBarH"></i><i id="coinBarT"></i></div>
+                <div class="coin-score"><div><b id="coinHeads">0</b><small>ОРЁЛ</small></div><span class="sep"></span><div><b id="coinStreak">—</b><small>СЕРИЯ</small></div><span class="sep"></span><div><b id="coinTails">0</b><small>РЕШКА</small></div></div>
+                <div class="coin-log" id="coinLog" aria-label="Последние броски"></div>
+              </div>
+            </section>
+          </section>
+
+          <!-- ========== КАРТЫ ========== -->
+          <section class="page" id="page-cards" data-page="cards" data-title="Карты настроения" aria-label="Карты настроения">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Небольшое послание для тебя</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Карты настроения</h1><p class="page__lead">Выбери карту наугад — или позволь колоде выбрать за тебя.</p></div>
+              <div class="host" id="host-cards" data-host="yuri"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Юри</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <section class="panel panel--window reveal" aria-label="Колода">
+              <div class="win-bar"><i></i><i></i><i></i><span>cards.exe</span><em><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg> <kbd>Пробел</kbd> — вытянуть</em></div>
+              <div class="stage" style="padding-top:2rem">
+                <div class="deck" id="deck"></div>
+                <div class="reading" id="cardReading" aria-live="polite"><h3>Карта пока не выбрана</h3><p>Нажми на любую карту или на кнопку ниже.</p></div>
+                <div class="row" style="justify-content:center"><button class="btn btn--primary btn--xl" id="drawCard" type="button" data-magnetic><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Вытянуть карту</button><button class="btn btn--ghost" id="resetCard" type="button"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Перетасовать</button></div>
+              </div>
+            </section>
+          </section>
+
+          <!-- ========== РУЛЕТКА ========== -->
+          <section class="page" id="page-roulette" data-page="roulette" data-title="Рулетка-хлопушка" aria-label="Рулетка-хлопушка">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Русская рулетка по-дружески</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-party"/></svg>Рулетка-хлопушка</h1><p class="page__lead">В барабане шесть ячеек, и в одной спрятана хлопушка с конфетти. Нажимай по очереди — кому достанется сюрприз?</p></div>
+              <div class="host" id="host-roulette" data-host="natsuki"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Нацуки</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <div class="split">
+              <section class="panel panel--window reveal" aria-label="Барабан">
+                <div class="win-bar"><i></i><i></i><i></i><span>roulette.exe</span><em><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg> <kbd>Пробел</kbd> — нажать</em></div>
+                <div class="stage">
+                  <div class="drum-scene" id="drumScene"><div class="drum-pointer"></div><div class="drum" id="drum"></div></div>
+                  <div class="chambers" id="chambers" aria-hidden="true"></div>
+                  <div class="odds" id="odds" aria-live="polite">Шанс хлопушки: <b>1 из 6</b></div>
+                  <div class="result" id="rResult" aria-live="polite" style="min-height:4rem"><strong class="result__main">Барабан заряжен</strong><span class="result__sub">Крутани его и нажми кнопку</span></div>
+                  <div id="rForfeit" hidden></div>
+                  <div class="row" style="justify-content:center;gap:1.4rem"><button class="pop-btn" id="popBtn" type="button" aria-label="Нажать: проверить ячейку">ПОП!<small>НАЖАТЬ</small></button></div>
+                  <div class="row" style="justify-content:center"><button class="btn btn--soft btn--sm" id="spinDrum" type="button"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Крутить барабан</button><button class="btn btn--ghost btn--sm" id="rReset" type="button">Новый раунд</button></div>
+                </div>
+              </section>
+              <section class="panel editor reveal" aria-label="Игроки">
+                <div class="panel__title"><div><span class="kicker">Кто играет</span><h2>Игроки и правила</h2></div></div>
+                <form class="row" id="rForm" style="flex-wrap:nowrap" autocomplete="off"><input class="input" id="rName" type="text" maxlength="20" placeholder="Имя игрока" aria-label="Имя игрока"><button class="btn btn--primary" type="submit" aria-label="Добавить игрока"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></form>
+                <div class="rplayers" id="rPlayers" style="margin-top:.9rem"></div>
+                <p class="hint" id="rHint" style="margin-top:.6rem">Добавь друзей, чтобы играть по очереди, или жми кнопку один — для себя.</p>
+                <div class="divider"></div>
+                <label class="switch-card"><input type="checkbox" id="rRespin"><span class="switch-card__text"><b>Крутить после каждого хода</b><small>Шанс всегда 1 из 6, как в «настоящей» игре</small></span><span class="switch"></span></label>
+                <label class="switch-card"><input type="checkbox" id="rForfeits" checked><span class="switch-card__text"><b>Весёлые задания</b><small>Тот, кому достался сюрприз, получает фант</small></span><span class="switch"></span></label>
+                <p class="hint" style="margin-top:1rem"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg> Это безобидная игра на удачу: никаких настоящих рисков — только конфетти и смех.</p>
+              </section>
+            </div>
+          </section>
+
+          <!-- ========== МИНИ-ИГРЫ ========== -->
+          <section class="page" id="page-games" data-page="games" data-title="Мини-игры" aria-label="Мини-игры">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Время немного отвлечься</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg>Мини-игры</h1><p class="page__lead">Небольшие игры на удачу и интуицию. Просто для хорошего настроения!</p></div>
+              <div class="host" id="host-games" data-host="monika"><span class="host__avatar" aria-hidden="true"></span><p class="host__bubble"><span class="host__name">Моника</span><span class="host__text" aria-live="polite"></span></p></div>
+            </header>
+            <div class="games">
+              <article class="panel game reveal"><span class="game__deco"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="kicker">Игра 01</span><h2>Угадай число</h2><p class="lead">Я загадал число от 1 до 20. Сможешь угадать за пять попыток?</p>
+                <div class="hearts" id="guessHearts" aria-label="Оставшиеся попытки"></div>
+                <div><div class="heat" id="guessHeat"></div><div class="heat-labels"><span>холодно</span><span>горячо</span></div></div>
+                <form class="guess-row" id="guessForm"><input class="input" id="guessInput" type="number" min="1" max="20" placeholder="1–20" aria-label="Твоя догадка" inputmode="numeric"><button class="btn btn--primary" type="submit" id="guessBtn">Проверить</button></form>
+                <p class="game__msg" id="guessMsg" aria-live="polite">У тебя 5 попыток. Поехали!</p>
+                <button class="text-btn" id="guessNew" type="button">Новая игра<svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button></article>
+              <article class="panel game reveal"><span class="game__deco"><svg class="i" aria-hidden="true"><use href="#i-scroll"/></svg></span><span class="kicker">Игра 02</span><h2>Камень, ножницы, бумага</h2><p class="lead">Раз, два, три — показывай! Выбери свой жест.</p>
+                <div class="rps-arena"><div><div class="rps-hand rps-hand--you" id="rpsYou">✊</div><div class="rps-who">ТЫ</div></div><span class="rps-vs">VS</span><div><div class="rps-hand rps-hand--cpu" id="rpsCpu">✊</div><div class="rps-who">Я</div></div></div>
+                <div class="rps-choices"><button type="button" data-rps="rock" aria-label="Камень">✊</button><button type="button" data-rps="scissors" aria-label="Ножницы">✌️</button><button type="button" data-rps="paper" aria-label="Бумага">✋</button></div>
+                <p class="game__msg" id="rpsMsg" aria-live="polite" style="text-align:center">Твой ход!</p>
+                <div class="rps-score"><span>Победы<b id="rpsWin">0</b></span><span>Ничьи<b id="rpsDraw">0</b></span><span>Поражения<b id="rpsLose">0</b></span></div></article>
+              <article class="panel game reveal"><span class="game__deco"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><span class="kicker">Игра 03</span><h2>Магический шар</h2><p class="lead">Задай вопрос, на который можно ответить «да» или «нет», и встряхни шар.</p>
+                <input class="input" id="ball8Q" type="text" maxlength="80" placeholder="Например: стоит ли сегодня погулять?" aria-label="Твой вопрос">
+                <div class="ball8-wrap"><div class="ball8" id="ball8" role="button" tabindex="0" aria-label="Встряхнуть шар"><span class="ball8__eight" id="ball8Eight">8</span><div class="ball8__win"><span class="ball8__ans" id="ball8Ans"></span></div></div></div>
+                <button class="btn btn--primary" id="ball8Ask" type="button">Встряхнуть шар</button></article>
+              <article class="panel game game--wide reveal"><span class="game__deco"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="kicker">Игра 04</span><h2>Предсказание дня</h2><p class="lead">Маленькое случайное предсказание — только для настроения.</p>
+                <div class="slip" id="fortuneSlip">«Сегодня может случиться что-то хорошее»</div>
+                <div><button class="btn btn--primary" id="fortuneBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-spark-f"/></svg>Получить предсказание</button></div></article>
+            </div>
+          </section>
+
+          <!-- ========== ГАЛЕРЕЯ ========== -->
+          <section class="page" id="page-gallery" data-page="gallery" data-title="Галерея" aria-label="Галерея">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Знакомься с нашим клубом</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg>Галерея персонажей</h1><p class="page__lead">Небольшая коллекция иллюстраций в аниме-эстетике. Нажми на картинку, чтобы рассмотреть её поближе.</p></div>
+            </header>
+            <article class="panel banner reveal"><button class="banner__img" type="button" data-lightbox data-group="gallery" data-src="assets/club-members.webp" data-title="Весь клуб" data-sub="Четыре характера — одна комната" aria-label="Открыть изображение"><img src="assets/club-members.webp" alt="Участницы литературного клуба вместе" loading="lazy"></button>
+              <div class="banner__body"><span class="kicker">После уроков — в клуб</span><h2>Здесь всегда найдётся место для новой истории</h2><p>Лови настроение весеннего школьного клуба: книги, идеи, дружеские разговоры и немного случайной магии.</p><a class="btn btn--primary" href="#wheel">Проверить удачу<svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div></article>
+            <div class="scenes">
+              <button class="panel scene tilt reveal" type="button" data-tilt data-lightbox data-group="gallery" data-src="assets/classroom.webp" data-title="Место встреч" data-sub="Клубная комната"><span class="glare"></span><span class="scene__img"><img src="assets/classroom.webp" alt="Класс литературного клуба" loading="lazy"></span><span class="scene__body"><span>01 / КЛУБНАЯ КОМНАТА</span><h3>Место встреч</h3><p>Здесь начинаются разговоры, стихи и новые идеи.</p></span></button>
+              <button class="panel scene tilt reveal" type="button" data-tilt data-lightbox data-group="gallery" data-src="assets/club-header.webp" data-title="Весь литературный клуб" data-sub="Групповая иллюстрация"><span class="glare"></span><span class="scene__img"><img src="assets/club-header.webp" alt="Четыре героини клуба вместе" loading="lazy" style="object-position:50% 14%"></span><span class="scene__body"><span>02 / ВСТРЕЧА</span><h3>Весь литературный клуб</h3><p>Четыре совершенно разных характера — и одна общая комната.</p></span></button>
+              <button class="panel scene tilt reveal" type="button" data-tilt data-lightbox data-group="gallery" data-src="assets/yuri.webp" data-title="Время для чтения" data-sub="Тихий час"><span class="glare"></span><span class="scene__img"><img src="assets/yuri.webp" alt="Юри с книгой" loading="lazy" style="object-position:50% 16%"></span><span class="scene__body"><span>03 / ТИХИЙ ЧАС</span><h3>Время для чтения</h3><p>Немного тишины, любимая книга и чашка чая.</p></span></button>
+            </div>
+            <div class="subhead reveal"><span class="kicker">Наши персонажи</span><h2>У каждого своя история</h2></div>
+            <div class="cast">
+              <article class="panel char reveal" data-pos="sayori"><div class="char__photo" data-lightbox data-group="cast" data-src="assets/sayori.webp" data-title="Сайори" data-sub="Энергия и дружелюбие"><img src="assets/sayori.webp" alt="Сайори из Doki Doki Literature Club" loading="lazy"><span class="char__ribbon">СОЛНЕЧНОЕ НАСТРОЕНИЕ</span></div><div class="char__info"><h2>Сайори</h2><span class="char__role">Энергия и дружелюбие</span><p>Жизнерадостная участница клуба, которая старается поддержать друзей и добавить в каждый день немного улыбок.</p><span class="char__origin">Doki Doki Literature Club</span></div></article>
+              <article class="panel char reveal" data-pos="yuri"><div class="char__photo" data-lightbox data-group="cast" data-src="assets/yuri.webp" data-title="Юри" data-sub="Книги и размышления"><img src="assets/yuri.webp" alt="Юри из Doki Doki Literature Club" loading="lazy"><span class="char__ribbon">ТИХОЕ ВДОХНОВЕНИЕ</span></div><div class="char__info"><h2>Юри</h2><span class="char__role">Книги и размышления</span><p>Спокойная и вдумчивая любительница литературы, которая особенно ценит атмосферные истории и чтение.</p><span class="char__origin">Doki Doki Literature Club</span></div></article>
+              <article class="panel char reveal" data-pos="monika"><div class="char__photo" data-lightbox data-group="cast" data-src="assets/monika.webp" data-title="Моника" data-sub="Председатель клуба"><img src="assets/monika.webp" alt="Моника из Doki Doki Literature Club" loading="lazy"><span class="char__ribbon">ЛИДЕРСТВО И МУЗЫКА</span></div><div class="char__info"><h2>Моника</h2><span class="char__role">Председатель клуба</span><p>Уверенная и организованная руководительница литературного клуба, которая любит музыку и творчество.</p><span class="char__origin">Doki Doki Literature Club</span></div></article>
+              <article class="panel char reveal" data-pos="natsuki"><div class="char__photo" data-lightbox data-group="cast" data-src="assets/natsuki.webp" data-title="Нацуки" data-sub="Яркий характер"><img src="assets/natsuki.webp" alt="Нацуки из Doki Doki Literature Club" loading="lazy"><span class="char__ribbon">МАНГА И ВЫПЕЧКА</span></div><div class="char__info"><h2>Нацуки</h2><span class="char__role">Яркий характер</span><p>Любит мангу, сладкую выпечку и не всегда показывает окружающим свою мягкую сторону.</p><span class="char__origin">Doki Doki Literature Club</span></div></article>
+            </div>
+            <aside class="panel credit reveal"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p>Иллюстрации и фон в этой личной сборке взяты из изображений, которые ты загрузил. Random Patron — неофициальный фан-проект по мотивам Doki Doki Literature Club.</p></aside>
+          </section>
+
+          <!-- ========== ТЕМЫ ========== -->
+          <section class="page" id="page-themes" data-page="themes" data-title="Темы оформления" aria-label="Темы оформления">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Выбери своё настроение</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg>Темы оформления</h1><p class="page__lead">Меняй палитру сайта одним нажатием. Выбранная тема сохранится в браузере.</p></div>
+            </header>
+            <label class="panel mode-card reveal" style="cursor:pointer"><span class="mode-card__icon"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span><div><h2>Тёмный режим</h2><p>Мягкая сливовая ночь для вечерних розыгрышей. Работает вместе с любой палитрой.</p></div>
+              <span class="switch-card" style="padding:0;border:0;background:none"><input type="checkbox" id="modeSwitch" aria-label="Тёмный режим"><span class="switch"></span></span></label>
+            <div class="skins" id="skinGrid"></div>
+          </section>
+
+          <!-- ========== ДОСТИЖЕНИЯ ========== -->
+          <section class="page" id="page-achievements" data-page="achievements" data-title="Достижения" aria-label="Достижения">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Твои маленькие победы</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Достижения клуба</h1><p class="page__lead">Пользуйся инструментами, играй и открывай новые значки. Прогресс хранится на этом устройстве.</p></div>
+            </header>
+            <div class="panel ach-sum reveal">
+              <div class="ach-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="achFg" cx="60" cy="60" r="52"/></svg><span class="ach-ring__val" id="achPct">0%</span></div>
+              <div><span class="kicker">Коллекция значков</span><h2><strong id="achUnlocked">0</strong> / <span id="achTotal">0</span> открыто</h2><p>Каждое действие приближает тебя к следующей награде.</p></div>
+            </div>
+            <div class="ach-grid" id="achGrid"></div>
+          </section>
+
+          <!-- ========== ИСТОРИЯ ========== -->
+          <section class="page" id="page-history" data-page="history" data-title="История" aria-label="История">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Твои моменты случайности</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>История</h1><p class="page__lead">Последние результаты твоих рандомайзеров на этом устройстве.</p></div>
+              <button class="btn btn--ghost btn--danger" id="histClear" type="button"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Очистить историю</button>
+            </header>
+            <div class="hist-top">
+              <div class="panel hist-chart reveal"><span class="kicker">Любимые инструменты</span><div class="bars" id="histBars"></div></div>
+              <div class="panel hist-total reveal"><span class="kicker">Всего решений</span><span class="big" id="histTotal">0</span><p class="hint">Статистика сохраняется, даже если очистить журнал.</p></div>
+            </div>
+            <div class="chips hist-filters" id="histFilters" role="group" aria-label="Фильтр по инструменту"></div>
+            <div class="panel hist-list reveal" id="histList"></div>
+          </section>
+
+          <!-- ========== О ПРОЕКТЕ ========== -->
+          <section class="page" id="page-about" data-page="about" data-title="О проекте" aria-label="О проекте">
+            <header class="page__head">
+              <div class="page__titles"><span class="kicker">Небольшой уголок в интернете</span><h1 class="page__title"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>О Random Patron</h1><p class="page__lead">Место, где даже обычный выбор становится немного волшебнее.</p></div>
+            </header>
+            <article class="panel about reveal"><div class="about__img"><img src="assets/club-members.webp" alt="Четыре участницы литературного клуба" loading="lazy"></div>
+              <div class="about__body"><span class="kicker">Привет от клуба</span><h2>Рады, что ты заглянул!</h2><p>Random Patron — это коллекция простых и приятных инструментов для случайного выбора. Мы создали этот уголок, чтобы было легче решать, во что поиграть, что посмотреть, кому выпадет первый ход или какое число выбрать.</p><p>Сайт вдохновлён эстетикой визуальных новелл и школьных клубов. Здесь нет правильных ответов — только варианты и немного удачи.</p><span class="about__sign">С теплом, команда Random Patron ♡</span></div></article>
+            <div class="values">
+              <div class="panel value reveal"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><b>Честный рандом</b><small>Результаты выбираются криптографическим генератором браузера — без перекосов и «подкруток».</small></div>
+              <div class="panel value reveal"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><b>Уютно</b><small>Мягкие цвета, плавные анимации и небольшие сюрпризы в каждом инструменте.</small></div>
+              <div class="panel value reveal"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><b>Локально</b><small>История и настройки хранятся только в твоём браузере и никуда не отправляются.</small></div>
+            </div>
+            <section class="panel keys reveal"><span class="kicker">Горячие клавиши</span>
+              <ul>
+                <li><span>Быстрый поиск по сайту</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd></span></li>
+                <li><span>Запустить текущий инструмент</span><kbd>Пробел</kbd></li>
+                <li><span>Закрыть окно</span><kbd>Esc</kbd></li>
+                <li><span>Тёмная / светлая тема</span><kbd>D</kbd></li>
+                <li><span>Включить / выключить музыку</span><kbd>M</kbd></li>
+                <li><span>На главную</span><kbd>H</kbd></li>
+              </ul></section>
+          </section>
+
+        </main>
+
+        <footer class="site-footer"><span class="brand-mini">random<span>patron</span> ♡</span><span>Маленькая случайность — большое настроение.</span><span>© 2026 Random Patron</span></footer>
+      </div>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <!-- Настройки -->
+  <div class="overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+    <div class="dialog">
+      <button class="icon-btn dialog__close" type="button" data-close aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <span class="kicker">Настройки клуба</span><h2 id="settingsTitle">Немного под себя</h2>
+      <label class="switch-card"><input type="checkbox" id="setMotion"><span class="switch-card__text"><b>Анимации</b><small>Плавные переходы и движения</small></span><span class="switch"></span></label>
+      <label class="switch-card"><input type="checkbox" id="setParticles"><span class="switch-card__text"><b>Лепестки и конфетти</b><small>Падающие лепестки и праздничные эффекты</small></span><span class="switch"></span></label>
+      <label class="switch-card"><input type="checkbox" id="setTrail"><span class="switch-card__text"><b>Искорки за курсором</b><small>Только на устройствах с мышью</small></span><span class="switch"></span></label>
+      <label class="switch-card"><input type="checkbox" id="setSound"><span class="switch-card__text"><b>Звуки интерфейса</b><small>Нежные звуки при выборе и броске</small></span><span class="switch"></span></label>
+      <div class="field" style="margin-top:1rem"><label class="field__label" for="setVolume">Громкость <span id="setVolumeVal">60%</span></label><input class="range" id="setVolume" type="range" min="0" max="100" step="5" value="60"></div>
+      <div class="field"><label class="field__label" for="setText">Размер текста</label>
+        <select class="select" id="setText"><option value="normal">Компактный</option><option value="large">Крупный (по умолчанию)</option><option value="larger">Очень крупный</option></select></div>
+      <p class="hint" style="margin-top:.9rem">Настройки сохраняются в этом браузере.</p>
+      <div class="row" style="margin-top:1.1rem;justify-content:space-between"><button class="btn btn--ghost btn--danger btn--sm" id="setReset" type="button"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Сбросить данные</button><button class="btn btn--primary" type="button" data-close>Готово</button></div>
+    </div>
+  </div>
+
+  <!-- Быстрый поиск -->
+  <div class="overlay overlay--top" id="paletteModal" role="dialog" aria-modal="true" aria-label="Быстрый поиск" aria-hidden="true">
+    <div class="dialog palette">
+      <div class="palette__search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="paletteInput" type="text" placeholder="Куда отправимся? Колесо, кубики, тема…" autocomplete="off" spellcheck="false" aria-label="Поиск"><kbd>Esc</kbd></div>
+      <div class="palette__list" id="paletteList" role="listbox"></div>
+      <div class="palette__foot"><span><kbd>↑</kbd> <kbd>↓</kbd> выбор</span><span><kbd>Enter</kbd> открыть</span></div>
+    </div>
+  </div>
+
+  <!-- Просмотр изображений -->
+  <div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true">
+    <div class="lightbox__stage">
+      <button class="icon-btn lightbox__prev" id="lbPrev" type="button" aria-label="Предыдущее"><svg class="i flip" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+      <figure class="lightbox__fig"><img id="lbImg" alt=""><figcaption><b id="lbTitle"></b><span id="lbSub"></span></figcaption></figure>
+      <button class="icon-btn lightbox__next" id="lbNext" type="button" aria-label="Следующее"><svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+      <button class="icon-btn lightbox__close" id="lbClose" type="button" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/host.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/tools/wheel.js"></script>
+  <script src="js/tools/numbers.js"></script>
+  <script src="js/tools/dice.js"></script>
+  <script src="js/tools/picker.js"></script>
+  <script src="js/tools/coin.js"></script>
+  <script src="js/tools/cards.js"></script>
+  <script src="js/tools/roulette.js"></script>
+  <script src="js/tools/games.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
